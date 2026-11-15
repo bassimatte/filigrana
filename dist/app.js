@@ -28,7 +28,24 @@ const STARTER_IMAGES=[
   {name:'cacdoha.webp',sensitivity:80},
   {name:'jazz sax.jpeg',sensitivity:80},
   {name:'leaves and flower arches.webp',sensitivity:80},
-  {name:'ornamental golaleh.png',sensitivity:70}
+  {name:'ornamental golaleh.png',sensitivity:70},
+  {name:'0D7090BA_F5BB_4A73_962F_EE5AF7054D8E.jpeg',sensitivity:80},
+  {name:'FACCIATA_CHIESA_BIANCA.jpg',sensitivity:80},
+  {name:'IMG_1790 2.JPG',sensitivity:70},
+  {name:'IMG_1791 2.JPG',sensitivity:70},
+  {name:'PIRAMIDE_SFOFINAL_.jpg',sensitivity:80},
+  {name:'RP-F-2002-21-4-24.webp',sensitivity:70},
+  {name:'adiantum_pedatum_2006.133.34.55.jpg',sensitivity:80},
+  {name:'aloe_spirale.jpg',sensitivity:80},
+  {name:'bar_biennale.jpg',sensitivity:80},
+  {name:'bicicroata.jpg',sensitivity:80},
+  {name:'bilbaogugghemneim.jpg',sensitivity:80},
+  {name:'binari.jpg',sensitivity:80},
+  {name:'cacdoha_000082_access.webp',sensitivity:80},
+  {name:'grattacieli_mosca.jpg',sensitivity:80},
+  {name:'grattacieloolanda.jpg',sensitivity:80},
+  {name:'rami_alberi.jpg',sensitivity:70},
+  {name:'stacc2.jpg',sensitivity:70}
 ];
 let renderVisualTime=null;
 const visualNow=()=>renderVisualTime??performance.now()/1000;

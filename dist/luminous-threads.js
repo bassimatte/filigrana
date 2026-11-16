@@ -42,7 +42,7 @@ function halo(ctx,p,radius,colour,alpha){
 
 export function drawThreads(ctx,{graph,path,travellers,scale,now,pulses,lastMotion,playing,hover,drag,palette,dark,reducedMotion}){
   if(!graph)return;
-  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=palette.green;ctx.lineWidth=(dark?1.05:1)/scale;ctx.globalAlpha=dark?.34:.38;if(path)ctx.stroke(path);
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=palette.green;ctx.lineWidth=(dark?1.5:1.4)/scale;ctx.globalAlpha=dark?.58:.62;if(path)ctx.stroke(path);
   for(const pulse of pulses){
     const t=travellers[pulse.voice];if(!t.enabled)continue;
     const age=now-pulse.time,colour=t.colour,fade=Math.exp(-age*.65);

@@ -8,7 +8,7 @@ function glow(ctx,p,radius,colour,alpha){
   ctx.fillStyle=wash;ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();
 }
 function base(ctx,path,scale,colour,alpha){
-  if(!path)return;ctx.globalAlpha=alpha;ctx.strokeStyle=colour;ctx.lineWidth=.85/scale;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(path);ctx.globalAlpha=1;
+  if(!path)return;ctx.globalAlpha=Math.min(.62,alpha*1.7);ctx.strokeStyle=colour;ctx.lineWidth=1.25/scale;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(path);ctx.globalAlpha=1;
 }
 function head(ctx,t,p,scale,fade=1){
   glow(ctx,p,18/scale,t.colour,.18*fade);ctx.globalAlpha=fade;ctx.fillStyle=t.colour;ctx.beginPath();ctx.arc(p.x,p.y,2.1/scale,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;

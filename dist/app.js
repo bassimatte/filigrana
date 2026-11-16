@@ -1,5 +1,5 @@
-import {ThreadLights,drawThreads} from './luminous-threads.js?v=19';
-import {drawAmbient} from './ambient-views.js?v=3';
+import {ThreadLights,drawThreads} from './luminous-threads.js?v=20';
+import {drawAmbient} from './ambient-views.js?v=4';
 import {DrawingView} from './drawing-view.js?v=12';
 import {PlaybackClock} from './playback-clock.js?v=9';
 import {PRESETS,matchingPreset} from './presets.js?v=7';
@@ -62,10 +62,17 @@ function applyVisualMode(){ hoverVoice=null;$('canvas-wrap').classList.toggle('l
 applyVisualMode();
  $('visual-mode').onchange=()=>{visualMode=$('visual-mode').value;try{localStorage.setItem('filigrana-visual-mode',visualMode);}catch{}trackFiligranaEvent('visualization_selected',{mode:visualMode});applyVisualMode();};
 let videoCapture=null,videoDestination=null,videoExportCanvas=null,videoExportContext=null,videoPreparing=false,videoRecording=false,videoSaving=false,videoGeneration=0,videoStartedAt=0,videoElapsed=0,offlineRender=false,offlineRenderCancel=false,offlineRenderProgress=0,offlineRenderAbort=null;
+const VIDEO_DIMENSIONS={
+  '1080':{landscape:[1920,1080],square:[1080,1080],portrait:[1080,1920]},
+  '4k':{landscape:[3840,2160],square:[2160,2160],portrait:[2160,3840]}
+};
+function videoOptions(){const resolution=$('video-resolution').value==='1080'?'1080':'4k';return{resolution,dimensions:VIDEO_DIMENSIONS[resolution][$('video-frame').value]||VIDEO_DIMENSIONS[resolution].landscape,bitrate:resolution==='4k'?16_000_000:8_000_000};}
 try{const saved=localStorage.getItem('filigrana-video-frame');if(['landscape','square','portrait'].includes(saved))$('video-frame').value=saved;}catch{}
+try{const saved=localStorage.getItem('filigrana-video-resolution');if(['1080','4k'].includes(saved))$('video-resolution').value=saved;}catch{}
 try{const saved=localStorage.getItem('filigrana-render-duration');if(['60','120','300','600'].includes(saved))$('render-duration').value=saved;}catch{}
 try{const saved=localStorage.getItem('filigrana-render-format');if(['mp4','mp3','wav'].includes(saved))$('render-format').value=saved;}catch{}
 $('video-frame').onchange=()=>{try{localStorage.setItem('filigrana-video-frame',$('video-frame').value);}catch{}};
+$('video-resolution').onchange=()=>{try{localStorage.setItem('filigrana-video-resolution',$('video-resolution').value);}catch{}};
 $('render-duration').onchange=()=>{try{localStorage.setItem('filigrana-render-duration',$('render-duration').value);}catch{}};
 $('render-format').onchange=()=>{try{localStorage.setItem('filigrana-render-format',$('render-format').value);}catch{}uiState();};
 const recordingMenu=$('record-settings');
@@ -175,7 +182,7 @@ function uiState(){
   const selectedRenderFormat=$('render-format').value,renderAvailable=selectedRenderFormat==='mp4'?canRecordVideo():canRenderAudio();
   $('render-video').disabled=(!offlineRender&&(!active().length||busy||!renderAvailable))||videoPreparing||videoRecording||videoSaving;
   $('render-video-label').textContent=offlineRender?offlineRenderCancel?'Cancelling…':`Render ${offlineRenderProgress}%`:'Render';$('render-video').setAttribute('aria-label',offlineRender?'Cancel offline render':`Render ${selectedRenderFormat==='mp4'?'video':'audio'} without real-time playback`);$('render-video').title=selectedRenderFormat==='mp4'?'Render an H.264 MP4 with AAC audio':selectedRenderFormat==='wav'?'Render a 24-bit WAV audio file':'Render a 320 kbps MP3 audio file';$('render-video').setAttribute('aria-busy',String(offlineRender));
-  $('video-frame').disabled=videoPreparing||videoRecording||videoSaving;
+  $('video-frame').disabled=videoPreparing||videoRecording||videoSaving;$('video-resolution').disabled=videoPreparing||videoRecording||videoSaving;
   $('save-score').disabled=busy||!image||!graph?.edges.length;
   for(const t of travellers){
     $(`traveller-${t.id}`).classList.toggle('selected',t.id===selected);$(`traveller-${t.id}`).classList.toggle('inactive',!t.enabled);
@@ -311,7 +318,7 @@ function draw(){
   $('path-preview-legend').hidden=!previewGraph;
   if(previewGraph){
     ctx.drawImage(image,0,0,drawingWidth,drawingHeight);
-    if(pathVector){ctx.globalAlpha=.34;ctx.strokeStyle=palette.green;ctx.lineWidth=1.1;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(pathVector);}
+    if(pathVector){ctx.globalAlpha=.52;ctx.strokeStyle=palette.green;ctx.lineWidth=1.55;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(pathVector);}
     if(previewPath){ctx.globalAlpha=.94;ctx.strokeStyle=document.documentElement.dataset.theme==='dark'?'#a6e6c4':'#087c68';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(previewPath);}
     ctx.globalAlpha=1;
     ctx.fillStyle=document.documentElement.dataset.theme==='dark'?'#a6e6c4':'#087c68';for(const n of previewGraph.junctions){ctx.beginPath();ctx.arc(n.x,n.y,2.5,0,Math.PI*2);ctx.fill();}
@@ -319,7 +326,7 @@ function draw(){
     drawThreads(ctx,{graph,path:pathVector,travellers,scale:view.scale,now:visualNow(),pulses:threadLights.live(visualNow()),lastMotion:lastThreadMotion,playing,hover:hoverVoice,drag,palette,dark:document.documentElement.dataset.theme==='dark',reducedMotion:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches});
   }else if(visualMode==='trace'){
     ctx.globalAlpha=.58;ctx.drawImage(image,0,0,drawingWidth,drawingHeight);ctx.globalAlpha=1;
-    if(pathVector){ctx.globalAlpha=document.documentElement.dataset.theme==='dark'?.4:.52;ctx.strokeStyle=palette.green;ctx.lineWidth=1.25;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(pathVector);ctx.globalAlpha=1;}
+    if(pathVector){ctx.globalAlpha=document.documentElement.dataset.theme==='dark'?.52:.62;ctx.strokeStyle=palette.green;ctx.lineWidth=1.55;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(pathVector);ctx.globalAlpha=1;}
     if(graph){ctx.fillStyle=palette.green;ctx.globalAlpha=document.documentElement.dataset.theme==='dark'?.44:.55;for(const n of graph.junctions){ctx.beginPath();ctx.arc(n.x,n.y,2,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;}
     if(!graph){ctx.restore();return;}
     for(const t of travellers){
@@ -453,7 +460,7 @@ $('load-score-trigger').onclick=()=>$('load-score').click();
 document.querySelectorAll('.control-group').forEach(group=>group.addEventListener('toggle',()=>{
   if(group.open)document.querySelectorAll('.control-group[open]').forEach(other=>{if(other!==group)other.open=false;});
 }));
-const nonMoodControls=new Set(['preset','render-format','render-duration','video-frame']);
+const nonMoodControls=new Set(['preset','render-format','render-duration','video-frame','video-resolution']);
 document.addEventListener('input',event=>{if(!nonMoodControls.has(event.target.id)&&event.target.matches('input[type=range],select'))customMood();});
 document.addEventListener('change',event=>{if(!nonMoodControls.has(event.target.id)&&event.target.matches('select,#delay-enabled'))customMood();});
 $('analyse').onclick=analyse;
@@ -569,10 +576,10 @@ async function renderMp4Offline(){
     for(const t of active()){t.phrasing.reset();soundEdge(t);}answer();
     draw();
     if(renderFormat==='mp4'){
-      const dimensions={landscape:[3840,2160],square:[2160,2160],portrait:[2160,3840]}[$('video-frame').value]||[3840,2160];
+      const {dimensions,bitrate}=videoOptions();
       videoExportCanvas=document.createElement('canvas');[videoExportCanvas.width,videoExportCanvas.height]=dimensions;videoExportContext=videoExportCanvas.getContext('2d');
-      const {createOfflineMp4Export}=await import('./video-export.js?v=3');
-      exporter=await createOfflineMp4Export({canvas:videoExportCanvas,width:dimensions[0],height:dimensions[1]});
+      const {createOfflineMp4Export}=await import('./video-export.js?v=4');
+      exporter=await createOfflineMp4Export({canvas:videoExportCanvas,width:dimensions[0],height:dimensions[1],bitrate});
     }
     if(offlineRenderCancel)throw new DOMException('Render cancelled.','AbortError');
     const frameCount=Math.ceil(renderSeconds*frameRate);
@@ -623,11 +630,11 @@ $('record-video').onclick=async()=>{
   try{
     composition=await compositionSnapshot();if(generation!==videoGeneration)return;
     await audio.init();await playbackClock.prepare(audio.ctx,audio.master);if(generation!==videoGeneration)return;
-    draw();const videoDimensions={landscape:[1920,1080],square:[1080,1080],portrait:[1080,1920]}[$('video-frame').value]||[1920,1080];
+    draw();const {dimensions:videoDimensions,bitrate}=videoOptions();
     videoComposition=composition;videoExportCanvas=document.createElement('canvas');[videoExportCanvas.width,videoExportCanvas.height]=videoDimensions;videoExportContext=videoExportCanvas.getContext('2d');renderVideoFrame();
     videoDestination=audio.ctx.createMediaStreamDestination();audio.master.connect(videoDestination);
-    const {createMp4Export}=await import('./video-export.js?v=1');if(generation!==videoGeneration)return;
-    videoCapture=await createMp4Export({canvas:videoExportCanvas,audioTrack:videoDestination.stream.getAudioTracks()[0],renderFrame:()=>{draw();renderVideoFrame();},width:videoDimensions[0],height:videoDimensions[1],onError:error=>{
+    const {createMp4Export}=await import('./video-export.js?v=4');if(generation!==videoGeneration)return;
+    videoCapture=await createMp4Export({canvas:videoExportCanvas,audioTrack:videoDestination.stream.getAudioTracks()[0],renderFrame:()=>{draw();renderVideoFrame();},width:videoDimensions[0],height:videoDimensions[1],bitrate,onError:error=>{
       if(generation!==videoGeneration)return;clearTimeout(videoLimitTimer);videoCapture?.cancel();videoCapture=null;releaseVideoCapture();videoPreparing=false;videoRecording=false;videoSaving=false;videoStartedAt=0;videoElapsed=0;uiState();draw();message(`MP4 encoder stopped: ${error.message}`);
     }});
     if(generation!==videoGeneration){videoCapture.cancel();videoCapture=null;releaseVideoCapture();return;}

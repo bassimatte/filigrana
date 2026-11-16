@@ -19,8 +19,8 @@ async function ensureMp4Codecs(width,height,videoQuality,audioQuality){
   if(!await canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,quality:audioQuality})){if(!aacRegistered){registerAacEncoder();aacRegistered=true;}if(!await canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,quality:audioQuality}))throw new Error('AAC audio encoding is unavailable in this browser.');}
 }
 
-export async function createMp4Export({canvas,audioTrack,renderFrame,width,height,onError}){
-  const videoQuality=new Quality({bitrate:2_500_000}),audioQuality=new Quality({bitrate:160_000});
+export async function createMp4Export({canvas,audioTrack,renderFrame,width,height,bitrate=2_500_000,onError}){
+  const videoQuality=new Quality({bitrate}),audioQuality=new Quality({bitrate:160_000});
   await ensureMp4Codecs(width,height,videoQuality,audioQuality);
 
   const target=new BufferTarget(),output=new Output({format:new Mp4OutputFormat({fastStart:false}),target});
@@ -53,8 +53,8 @@ export async function createMp4Export({canvas,audioTrack,renderFrame,width,heigh
   };
 }
 
-export async function createOfflineMp4Export({canvas,width,height}){
-  const videoQuality=new Quality({bitrate:16_000_000}),audioQuality=new Quality({bitrate:160_000});
+export async function createOfflineMp4Export({canvas,width,height,bitrate=16_000_000}){
+  const videoQuality=new Quality({bitrate}),audioQuality=new Quality({bitrate:160_000});
   await ensureMp4Codecs(width,height,videoQuality,audioQuality);
   const target=new BufferTarget(),output=new Output({format:new Mp4OutputFormat({fastStart:false}),target});
   const videoSource=new CanvasSource(canvas,{codec:'avc',quality:videoQuality,keyFrameInterval:2});

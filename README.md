@@ -110,3 +110,9 @@ The MP3 and MP4 encoder bundles are included under `dist/vendor/`. [Encoder cred
 ## Background playback
 
 Music runs from audio-thread clock messages rather than animation frames. Switching tabs hides visual updates without pausing the voices or piece duration. A timer driven by AudioContext time is used if audio worklets are unavailable. Pause and timed endings still stop the music explicitly; returning to the tab redraws the current traveler positions. Browser or operating-system suspension can still suspend an audio context.
+
+## Proposed software license (under review)
+
+A [draft Bassimat Software License](LICENSE) is proposed for Matteo Bassi's original software code. It would allow free personal and professional use, sharing and modification under the stated conditions, and commercial use of original creative output; commercial redistribution or incorporation of the software into a commercial software product or service would require written permission. This draft is not effective until adopted by the copyright holder. Existing rights and separately licensed components are unaffected.
+
+The demonstration artwork and uploaded artwork are not relicensed. Audio/video encoders remain under their upstream terms; see [encoder credits](dist/licenses.html).

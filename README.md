@@ -64,7 +64,7 @@ Open the app to see a randomly selected starter drawing, then press **Listen** o
 
 The internal composition identifier remains `line-resonator` so saved prototype compositions remain compatible. New downloads use the Filigrana name.
 
-Code and demonstration artwork are published for viewing; no separate reuse license has been granted. Uploaded artwork remains its owner's work.
+Original software code is covered by the [Bassimat Software License](LICENSE). Demonstration artwork is published for viewing; no separate reuse license is granted for that artwork. Uploaded artwork remains its owner's work.
 
 ## Appearance
 
@@ -110,3 +110,9 @@ The MP3 and MP4 encoder bundles are included under `dist/vendor/`. [Encoder cred
 ## Background playback
 
 Music runs from audio-thread clock messages rather than animation frames. Switching tabs hides visual updates without pausing the voices or piece duration. A timer driven by AudioContext time is used if audio worklets are unavailable. Pause and timed endings still stop the music explicitly; returning to the tab redraws the current traveler positions. Browser or operating-system suspension can still suspend an audio context.
+
+## Software license
+
+Matteo Bassi's original software code is licensed under the [Bassimat Software License](LICENSE). It permits free personal and professional use, modification for your own use, non-commercial sharing under the stated conditions, and commercial use of your own original creative output. Commercial redistribution or incorporation of the covered software into a commercial software product or service requires prior written permission. Existing rights and separately licensed components are unaffected.
+
+The demonstration artwork and uploaded artwork are not relicensed. Audio/video encoders remain under their upstream terms; see [encoder credits](dist/licenses.html).

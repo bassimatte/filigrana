@@ -481,7 +481,7 @@ async function compositionSnapshot(){
     const {instrument,scale,enabled,octave,speed,spacing,volume,ring,pan}=t,e=graph.edges[t.origin.edgeId],reverse=e.b===t.origin.from&&e.a!==t.origin.from,p=pointOnEdge(e,reverse?e.length-t.origin.distance:t.origin.distance);
     return {instrument,scale,enabled,octave,speed,spacing,volume,ring,pan,origin:{...t.origin,x:p.x/graph.w,y:p.y/graph.h}};
   })};
-  validateComposition(score);return {score,drawingBlob};
+  validateComposition(score);return {score,drawingBlob,includeScore:$('save-sidecar').value==='yes'};
 }
 function drawingFilename(blob){let name=$('image-name').textContent.split(/[\\/]/).pop().replace(/[<>:\"|?*]/g,'-')||'filigrana-drawing';if(!/\.[a-z0-9]{2,5}$/i.test(name))name+=blob.type==='image/png'?'.png':blob.type==='image/webp'?'.webp':'.jpg';return name;}
 document.querySelector('label[for=upload]').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('upload').click();}};
@@ -491,7 +491,7 @@ $('save-score').onclick=async()=>{
   if(!image||!graph?.edges.length||busy)return;$('save-score').disabled=true;
   try{
     const {score,drawingBlob}=await compositionSnapshot();download(new Blob([JSON.stringify(score)],{type:'application/json'}),'filigrana.line-score.json');
-    download(drawingBlob,drawingFilename(drawingBlob));trackFiligranaEvent('composition_action',{action:'saved'});message('Composition and image saved.');
+    download(drawingBlob,drawingFilename(drawingBlob));trackFiligranaEvent('composition_action',{action:'saved'});message('Saved with the full drawing. Check artwork rights before sharing.');
   }catch(error){message(`Could not save the composition: ${error.message}`);}finally{uiState();}
 };
 $('load-score').onchange=async event=>{
@@ -535,8 +535,8 @@ async function endVideoRecording(){
     if(!capture)throw new Error('The MP4 encoder stopped unexpectedly.');
     const blob=await capture.stop();if(generation!==videoGeneration)return;releaseVideoCapture();
     const base=`filigrana-${new Date().toISOString().slice(0,19).replaceAll(':','-')}`;
-    download(blob,`${base}.mp4`);download(new Blob([JSON.stringify(videoComposition.score)],{type:'application/json'}),`${base}.line-score.json`);trackFiligranaEvent('video_recording_completed',{duration:durationBucket(videoElapsed)});
-    videoSaving=false;videoElapsed=0;uiState();draw();message('MP4 video and composition saved. The sidecar includes its drawing.');
+    download(blob,`${base}.mp4`);if(videoComposition.includeScore)download(new Blob([JSON.stringify(videoComposition.score)],{type:'application/json'}),`${base}.line-score.json`);trackFiligranaEvent('video_recording_completed',{duration:durationBucket(videoElapsed)});
+    videoSaving=false;videoElapsed=0;uiState();draw();message(videoComposition.includeScore?'MP4 and score saved with drawing. Check artwork rights before sharing.':'MP4 saved. Check artwork rights before sharing video.');
   }catch(error){
     if(generation!==videoGeneration)return;capture?.cancel();releaseVideoCapture();videoSaving=false;videoElapsed=0;uiState();draw();message(`Could not save the MP4 video: ${error.message}`);
   }
@@ -601,9 +601,9 @@ async function renderMp4Offline(){
     if(renderFormat==='mp4'){blob=await exporter.finish(audioBuffer);exporter=null;}
     else{const encoded=await encodeOfflineAudioBuffer(audioBuffer,renderFormat,progress=>{$('render-video-label').textContent=`Encode ${Math.floor(progress*100)}%`;},offlineRenderAbort.signal);blob=encoded.blob;renderExtension=encoded.extension;}
     const base=`filigrana-${new Date().toISOString().slice(0,19).replaceAll(':','-')}`;
-    download(blob,`${base}.${renderExtension}`);download(new Blob([JSON.stringify(composition.score)],{type:'application/json'}),`${base}.line-score.json`);
+    download(blob,`${base}.${renderExtension}`);if(composition.includeScore)download(new Blob([JSON.stringify(composition.score)],{type:'application/json'}),`${base}.line-score.json`);
     trackFiligranaEvent('render_completed',{duration:durationBucket(duration),format:renderFormat});
-    message(`Rendered ${renderFormat==='mp4'?'video':'audio'} and composition saved. The sidecar includes its drawing.`);
+    message(composition.includeScore?'Render and score saved with drawing. Check artwork rights before sharing.':renderFormat==='mp4'?'Video saved. Check artwork rights before sharing.':'Audio saved without a drawing.');
   }catch(error){
     if(error.name==='AbortError')message('Render cancelled.');
     else{trackFiligranaEvent('render_failed',{reason:/cannot encode|unavailable|unsupported/i.test(error.message)?'unsupported':error.name==='EncodingError'?'encoding':'unknown',duration:durationBucket(duration),format:renderFormat});message(`Could not render media: ${error.message}`);}

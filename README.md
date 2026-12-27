@@ -28,7 +28,7 @@ Filigrana reads the lines in a drawing and lets three independent travellers wan
 
 ## License
 
-Matteo Bassi's original software code is licensed under the [Bassimat Software License](LICENSE). It permits free personal and professional use, modification for your own use, non-commercial sharing under the stated conditions, and commercial use of your own original creative output. Commercial redistribution or incorporation of the covered software into a commercial software product or service requires prior written permission. Existing rights and separately licensed components are unaffected.
+Matteo Bassi's original software code is licensed under the [Bassimat Software License v1.1](LICENSE). It permits free personal and professional use, modification for your own use, non-commercial sharing under the stated conditions, and commercial use of your own original creative output. Commercial redistribution or incorporation of the covered software into a commercial software product or service requires prior written permission. Existing rights and separately licensed components are unaffected.
 
 The demonstration artwork and uploaded artwork are not relicensed. Audio/video encoders remain under their upstream terms; see [encoder credits](dist/licenses.html).
 

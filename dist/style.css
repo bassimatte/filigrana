@@ -237,6 +237,12 @@ footer { justify-content: flex-end; }
 .about-columns article { border-top: 1px solid var(--line); padding-top: 18px; }
 .about-columns h3 { margin: 0 0 12px; font-size: 13px; font-weight: 500; }
 .about-columns p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.about-faq { margin-top: 48px; max-width: 860px; }
+.about-faq > h3 { margin: 0 0 16px; font: 400 25px 'Instrument Serif',Georgia,serif; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { padding: 14px 0; color: var(--ink); font-size: 12px; font-weight: 500; }
+.faq-list details p { margin: -2px 0 16px; max-width: 720px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .about-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line); }
 .about-links a { color: var(--muted); font-size: 11px; text-underline-offset: 4px; }
 .about-links a:hover { color: var(--ink); text-decoration: underline; }

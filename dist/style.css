@@ -65,6 +65,7 @@ header { height: 82px; }
 main { padding-top: 44px; }
 h1 { font-size: clamp(54px, 4.8vw, 70px); line-height: 1; }
 .intro-copy { font-size: 12px; }
+.instrument-summary { max-width: 760px; margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .traveller { border-radius: 12px; padding: 15px 12px; }
 .traveller.selected { box-shadow: inset 0 0 0 1px var(--traveller), 0 6px 22px var(--shadow); }
 .traveller-heading { font-size: 11px; }
@@ -239,6 +240,8 @@ footer { justify-content: flex-end; }
 .about-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--line); }
 .about-links a { color: var(--muted); font-size: 11px; text-underline-offset: 4px; }
 .about-links a:hover { color: var(--ink); text-decoration: underline; }
+.about-links a.support-button { display: inline-flex; align-items: center; padding: 9px 13px; border: 1px solid var(--green); color: var(--ink); text-decoration: none; }
+.about-links a.support-button:hover { background: var(--green); color: var(--paper); text-decoration: none; }
 @media(max-width:700px) { .about-instrument { padding: 58px 6vw 106px; } .about-tagline { margin-bottom: 34px; font-size: 25px; } .about-columns { grid-template-columns: 1fr; gap: 22px; } .about-columns article { padding-top: 14px; } .about-links { gap: 16px; margin-top: 30px; } }
 .settings-popover { max-height: calc(100vh - 72px); overflow-y: auto; }
 

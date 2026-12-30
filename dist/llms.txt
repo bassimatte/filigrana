@@ -1,0 +1,11 @@
+# Filigrana — drawing to music
+
+> Free browser instrument by Matteo Bassi (bassimat). Three independent travellers follow the lines of a drawing. Change the paths, movement and tuning to hear how geometry shapes a melody.
+
+## Official links
+
+- [Play online](https://bassimatte.github.io/filigrana/)
+- [documentation](https://bassimatte.github.io/filigrana/documentation.html)
+- [licenses](https://bassimatte.github.io/filigrana/licenses.html)
+- [Source and usage terms](https://github.com/bassimatte/filigrana)
+- [Other instruments](https://bassimatte.github.io/)

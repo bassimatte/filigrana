@@ -33,3 +33,7 @@ Matteo Bassi's original software code is licensed under the [Bassimat Software L
 The demonstration artwork and uploaded artwork are not relicensed. Audio/video encoders remain under their upstream terms; see [encoder credits](dist/licenses.html).
 
 Created by [Matteo Bassi](https://bassimatte.github.io/) · [Freesound](https://freesound.org/people/bassimat/)
+
+## Listening guides and FAQs
+
+- [Filigrana · Browser](https://bassimatte.github.io/guides/filigrana/)

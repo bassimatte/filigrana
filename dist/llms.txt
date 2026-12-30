@@ -9,3 +9,8 @@
 - [licenses](https://bassimatte.github.io/filigrana/licenses.html)
 - [Source and usage terms](https://github.com/bassimatte/filigrana)
 - [Other instruments](https://bassimatte.github.io/)
+
+## Guided exercises
+
+- [Filigrana · Browser](https://bassimatte.github.io/guides/filigrana/)
+- [Frequently asked questions](https://bassimatte.github.io/guides/filigrana/faq/)

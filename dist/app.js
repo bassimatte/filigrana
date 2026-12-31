@@ -193,7 +193,22 @@ function uiState(){
   $('canvas-note').textContent=!image?'Upload a drawing to begin':busy?'Reading drawing…':'No paths detected';
   voiceOverview();audio.setActiveCount(active().length);
 }
-function stop(){playbackClock.stop();playing=false;clearListenMilestones();audio.silence();conversation.reset();lastSpeaker=null;if(videoPreparing)cancelVideoPreparation();else if(videoRecording)endVideoRecording();uiState();}
+let supportPrompt;
+if (location.hostname === 'bassimatte.github.io' && location.pathname.startsWith('/filigrana/')) {
+  import('./support.mjs').then(({createSupportPrompt}) => {
+    const panel = document.getElementById('support-reminder');
+    supportPrompt = createSupportPrompt(panel, () => !playing && !busy && !videoPreparing && !videoRecording && !videoSaving && !offlineRender);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) supportPrompt.hide();
+    });
+  }).catch(() => {});
+}
+let supportStart;
+function recordSession() {
+  if (supportStart != null) supportPrompt?.recordListening(audio.ctx.currentTime - supportStart);
+  supportStart = null;
+}
+function stop(){recordSession();playbackClock.stop();playing=false;clearListenMilestones();audio.silence();conversation.reset();lastSpeaker=null;if(videoPreparing)cancelVideoPreparation();else if(videoRecording)endVideoRecording();uiState();queueMicrotask(()=>supportPrompt?.show($('play')));}
 function place(t,edgeId,from,distance=0){threadLights.clear(t.id);audio.silenceChannel(t.id);conversation.remove(t.id);t.place(edgeId,from,distance);soundEdge(t);uiState();draw();}
 function paintRange(input){const min=+(input.getAttribute('min')||0),max=+(input.getAttribute('max')||100),value=+input.value;input.style.setProperty('--range-progress',`${Math.max(0,Math.min(100,(value-min)/(max-min)*100))}%`);}
 function refreshRanges(){document.querySelectorAll('input[type=range]').forEach(paintRange);}
@@ -384,6 +399,8 @@ function drawRecordingMonitor(){
   const elapsed=videoRecording?videoElapsed+(performance.now()-videoStartedAt)/1000:videoElapsed,total=Math.floor(elapsed),minutes=String(Math.floor(total/60)).padStart(2,'0'),seconds=String(total%60).padStart(2,'0');$('recording-elapsed').textContent=`${minutes}:${seconds}`;
 }
 function startPlayback(source='listen',trackStart=true){
+  supportPrompt?.hide();
+  supportStart=audio.ctx.currentTime;
   if(finished)restart();playing=true;playbackClock.start();const s=settings();conversation.reset();lastSpeaker=null;
   audio.setActiveCount(active().length);audio.setVolume(s.volume*pieceEnvelope(totalTime,s.duration).gain);
   for(const t of active()){audio.setTraveller(t.id,t.volume,t.pan);t.phrasing.reset();soundEdge(t);}answer();
@@ -536,7 +553,7 @@ async function endVideoRecording(){
     const blob=await capture.stop();if(generation!==videoGeneration)return;releaseVideoCapture();
     const base=`filigrana-${new Date().toISOString().slice(0,19).replaceAll(':','-')}`;
     download(blob,`${base}.mp4`);if(videoComposition.includeScore)download(new Blob([JSON.stringify(videoComposition.score)],{type:'application/json'}),`${base}.line-score.json`);trackFiligranaEvent('video_recording_completed',{duration:durationBucket(videoElapsed)});
-    videoSaving=false;videoElapsed=0;uiState();draw();message(videoComposition.includeScore?'MP4 and score saved with drawing. Check artwork rights before sharing.':'MP4 saved. Check artwork rights before sharing video.');
+    videoSaving=false;videoElapsed=0;uiState();draw();supportPrompt?.recordExport();supportPrompt?.show($('play'));message(videoComposition.includeScore?'MP4 and score saved with drawing. Check artwork rights before sharing.':'MP4 saved. Check artwork rights before sharing video.');
   }catch(error){
     if(generation!==videoGeneration)return;capture?.cancel();releaseVideoCapture();videoSaving=false;videoElapsed=0;uiState();draw();message(`Could not save the MP4 video: ${error.message}`);
   }
@@ -551,7 +568,9 @@ async function renderMp4Offline(){
   const previous={audio,travellers,conversation,playing,totalTime,finished,lastSpeaker};
   let renderAudio=null,renderContext=null,exporter=null,composition=null,renderExtension=renderFormat;
   offlineRenderAbort=new AbortController();
-  if(previous.playing){playbackClock.stop();clearListenMilestones();previous.audio.silence();}
+  supportPrompt?.hide();
+  let exported=false;
+  if(previous.playing){recordSession();playbackClock.stop();clearListenMilestones();previous.audio.silence();}
   offlineRender=true;offlineRenderCancel=false;offlineRenderProgress=0;playing=false;uiState();
   for(const [element]of buttonStates)element.disabled=true;
   $('render-video').disabled=false;message('Preparing offline render…');
@@ -602,6 +621,7 @@ async function renderMp4Offline(){
     else{const encoded=await encodeOfflineAudioBuffer(audioBuffer,renderFormat,progress=>{$('render-video-label').textContent=`Encode ${Math.floor(progress*100)}%`;},offlineRenderAbort.signal);blob=encoded.blob;renderExtension=encoded.extension;}
     const base=`filigrana-${new Date().toISOString().slice(0,19).replaceAll(':','-')}`;
     download(blob,`${base}.${renderExtension}`);if(composition.includeScore)download(new Blob([JSON.stringify(composition.score)],{type:'application/json'}),`${base}.line-score.json`);
+    exported=true;supportPrompt?.recordExport();
     trackFiligranaEvent('render_completed',{duration:durationBucket(duration),format:renderFormat});
     message(composition.includeScore?'Render and score saved with drawing. Check artwork rights before sharing.':renderFormat==='mp4'?'Video saved. Check artwork rights before sharing.':'Audio saved without a drawing.');
   }catch(error){
@@ -613,7 +633,7 @@ async function renderMp4Offline(){
     audio=previous.audio;travellers=previous.travellers;conversation=previous.conversation;totalTime=previous.totalTime;finished=previous.finished;lastSpeaker=previous.lastSpeaker;playing=false;
     releaseVideoCapture();
     for(const [element,disabled]of buttonStates)element.disabled=disabled;
-    if(previous.playing){playing=true;startPlayback('listen',false);}else{playing=false;uiState();}
+    if(previous.playing){playing=true;startPlayback('listen',false);}else{playing=false;uiState();if(exported)supportPrompt?.show($('play'));}
     draw();
   }
 }

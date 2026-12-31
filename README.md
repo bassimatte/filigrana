@@ -37,3 +37,9 @@ Created by [Matteo Bassi](https://bassimatte.github.io/) · [Freesound](https://
 ## Listening guides and FAQs
 
 - [Filigrana · Browser](https://bassimatte.github.io/guides/filigrana/)
+
+## Umami reporting changes
+
+An initial analysis now appears as `outcome` on `filigrana_drawing_loaded` with the drawing source. Manual path rebuilds still emit `filigrana_paths_analyzed`. For analysis totals, add the latter to drawing loads with an outcome. This excludes historical loads that already sent a separate analysis. No drawing or filename is sent.
+
+Use `filigrana_listen_milestone_30s`, `filigrana_listen_milestone_2m` and `filigrana_listen_milestone_5m` for listening by source. Add the previous `filigrana_listen_milestone` records filtered by the matching duration for historical comparisons. Run `npm test` for package and tracker checks.

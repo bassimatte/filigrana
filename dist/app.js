@@ -10,7 +10,7 @@ import {Traveller,defaultStarts} from './traveller.js?v=3';
 import {INSTRUMENTS,instrument,isNoteVoice} from './instruments.js?v=7';
 import {Conversation,pieceEnvelope} from './performance.js?v=2';
 import {CONTROL_LIMITS,numericSeed,validateComposition} from './composition.js?v=15';
-import {trackFiligranaEvent} from './analytics.js?v=3';
+import {trackFiligranaEvent} from './analytics.js?v=4';
 import {encodeOfflineAudioBuffer} from './offline-audio-export.js?v=1';
 const icon=name=>`<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-${name}"/></svg>`;
 const $=id=>document.getElementById(id),canvas=$('drawing'),ctx=canvas.getContext('2d'),scope=$('scope'),sx=scope.getContext('2d');
@@ -279,14 +279,17 @@ async function loadImage(src,name,sensitivity=null,source='upload'){
     const scale=Math.min(1,960/Math.max(img.width,img.height));drawingWidth=Math.round(img.width*scale);drawingHeight=Math.round(img.height*scale);
     if(/\.bmp$/i.test(name)||/^data:image\/(?:x-ms-)?bmp[;,]/i.test(src)){const normalized=document.createElement('canvas');normalized.width=drawingWidth;normalized.height=drawingHeight;normalized.getContext('2d').drawImage(img,0,0,drawingWidth,drawingHeight);img.src=normalized.toDataURL('image/png');await img.decode();}
     image=img;view.setDrawing(drawingWidth,drawingHeight);updateZoomControls();
-    $('image-name').textContent=name;await analyse();if(id===loadId)trackFiligranaEvent('drawing_loaded',{source});
+    $('image-name').textContent=name;
+    const outcome=await analyse({initialLoad:true});
+    if(id===loadId)trackFiligranaEvent('drawing_loaded',{source,outcome});
+    else if(outcome)trackFiligranaEvent('paths_analyzed',{outcome});
   }catch(e){busy=false;message(`Could not read this image. Try a BMP, JPEG, PNG, or WebP. ${e.message}`);uiState();}
 }
 function loadStarterImage(){
   const starter=STARTER_IMAGES[Math.floor(Math.random()*STARTER_IMAGES.length)];
   loadImage(new URL(`./images/${encodeURIComponent(starter.name)}`,import.meta.url).href,starter.name,starter.sensitivity,'starter');
 }
-async function analyse(){
+async function analyse({initialLoad=false}={}){
   if(!image)return;clearPathPreview();stop();threadLights.clear();pathFeedback='';$('suggest-sensitivity').hidden=true;busy=true;uiState();message('Finding ink, thinning lines, and measuring the paths…');
   await new Promise(r=>setTimeout(r,35));
   let analysisOutcome='failed';
@@ -311,7 +314,8 @@ async function analyse(){
       message('No usable lines found. Increase ink sensitivity, or try a clearer drawing on plain paper.');$('canvas-note').textContent='No paths detected';$('frequency').textContent='—';$('edge-length').textContent='Try another sensitivity';
     }
   }catch(e){graph=null;pathVector=null;pathFeedback='Path analysis failed';for(const t of travellers)t.setGraph(null);message(`Could not extract paths: ${e.message}`);}
-  trackFiligranaEvent('paths_analyzed',{outcome:analysisOutcome});busy=false;uiState();draw();
+  if(!initialLoad)trackFiligranaEvent('paths_analyzed',{outcome:analysisOutcome});
+  busy=false;uiState();draw();return analysisOutcome;
 }
 function locateClick(event){
   if(!graph?.edges.length||busy)return;
@@ -480,7 +484,7 @@ document.querySelectorAll('.control-group').forEach(group=>group.addEventListene
 const nonMoodControls=new Set(['preset','render-format','render-duration','video-frame','video-resolution']);
 document.addEventListener('input',event=>{if(!nonMoodControls.has(event.target.id)&&event.target.matches('input[type=range],select'))customMood();});
 document.addEventListener('change',event=>{if(!nonMoodControls.has(event.target.id)&&event.target.matches('select,#delay-enabled'))customMood();});
-$('analyse').onclick=analyse;
+$('analyse').onclick=()=>analyse();
 $('suggest-sensitivity').onclick=()=>{const value=Number($('suggest-sensitivity').dataset.value);if(!Number.isFinite(value))return;$('sensitivity').value=String(value);$('sensitivity-value').textContent=String(value);paintRange($('sensitivity'));analyse();};
 $('cleanup').onchange=()=>previewSensitivity(+$('sensitivity').value);
 const drawingSettings=$('drawing-settings');

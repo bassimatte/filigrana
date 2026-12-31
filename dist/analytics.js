@@ -8,7 +8,7 @@ const SCHEMA=Object.freeze({
   audio_started:{source:['listen','video_recording']},
   audio_failed:{reason:['start_error','unsupported']},
   listen_milestone:{duration:['30s','2m','5m'],source:['listen','video_recording']},
-  drawing_loaded:{source:['starter','upload','composition']},
+  drawing_loaded:{source:['starter','upload','composition'],outcome:['found','none','failed']},
   paths_analyzed:{outcome:['found','none','failed']},
   preset_selected:{preset:['floating','still','flowing','glassgarden','moonwater','woodland','softfocus','lanterns','dusk','crystalroom']},
   instrument_selected:{instrument:['bell','piano','harp','kalimba','marimba','bowl','flute','strings','glass','handpan','bassclarinet','vibraphone','bow','pluck']},
@@ -34,6 +34,11 @@ export function trackFiligranaEvent(name,properties={}){
   if(!configured())return false;
   const schema=SCHEMA[name];if(!schema)return false;
   const safe={};for(const [key,allowed]of Object.entries(schema)){const value=String(properties[key]??'');if(allowed.includes(value))safe[key]=value;}
+  // Only a validated threshold can become part of the event name.
+  if(name==='listen_milestone'&&safe.duration){
+    name+='_'+safe.duration;
+    delete safe.duration;
+  }
   if(!send(name,safe)&&pending.length<50)pending.push({name,properties:safe});
   return true;
 }

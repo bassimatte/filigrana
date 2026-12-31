@@ -18,6 +18,12 @@ PRIVATE = "filigrana-private-value"
 
 
 def verify(browser, sdk_path):
+    # Check the real destination before substituting the offline test DSN.
+    config = (DOCS / "error-tracking-config.json").read_text().split("---")[-1]
+    destination = urlparse(json.loads(config)["dsn"])
+    assert destination.hostname == "o4512627276316672.ingest.de.sentry.io"
+    assert destination.path == "/4512695812423760", "Wrong Sentry project for filigrana"
+
     for mode in ("enabled", "blocked", "no-dsn", "bad-dsn", "dnt", "gpc", "other-host"):
         context = browser.new_context()
         base = "https://example.test" if mode == "other-host" else ORIGIN

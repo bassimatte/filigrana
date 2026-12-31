@@ -46,7 +46,8 @@ Use `filigrana_listen_milestone_30s`, `filigrana_listen_milestone_2m` and `filig
 
 ## Production error reports
 
-The official GitHub Pages player uses the same Sentry project as Campana.
+The official GitHub Pages player sends errors and feedback to the dedicated
+`filigrana` Sentry project. Earlier reports remain in `campana`.
 Filter by `instrument:filigrana` or release `filigrana@<commit>`. The Pages build
 supplies the commit. Clear the public browser DSN in
 `dist/error-tracking-config.json` and publish to disable reporting.

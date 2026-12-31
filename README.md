@@ -43,3 +43,25 @@ Created by [Matteo Bassi](https://bassimatte.github.io/) · [Freesound](https://
 An initial analysis now appears as `outcome` on `filigrana_drawing_loaded` with the drawing source. Manual path rebuilds still emit `filigrana_paths_analyzed`. For analysis totals, add the latter to drawing loads with an outcome. This excludes historical loads that already sent a separate analysis. No drawing or filename is sent.
 
 Use `filigrana_listen_milestone_30s`, `filigrana_listen_milestone_2m` and `filigrana_listen_milestone_5m` for listening by source. Add the previous `filigrana_listen_milestone` records filtered by the matching duration for historical comparisons. Run `npm test` for package and tracker checks.
+
+## Production error reports
+
+The official GitHub Pages player uses the same Sentry project as Campana.
+Filter by `instrument:filigrana` or release `filigrana@<commit>`. The Pages build
+supplies the commit. Clear the public browser DSN in
+`dist/error-tracking-config.json` and publish to disable reporting.
+
+Uncaught errors, rejected promises and playback or export failures are
+limited to 12 automatic reports per page load. Only known categories, app
+code locations and release metadata are included. No raw messages, media,
+user settings, tracing or session replay. Do Not Track and Global Privacy
+Control disable reporting. If Sentry loads, Settings → About offers
+**Report a problem** for optional written feedback.
+
+To exercise the real SDK without submitting issues, install Playwright for
+Python and Chromium, then run the following from the repository root.
+
+```sh
+curl -fsSLo /tmp/sentry-9.47.0.js https://browser.sentry-cdn.com/9.47.0/bundle.min.js
+python test_error_tracking_browser.py /tmp/sentry-9.47.0.js
+```

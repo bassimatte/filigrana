@@ -416,7 +416,7 @@ $('play').onclick=async()=>{
   if(!active().length||busy)return;
   trackFiligranaEvent('listen_requested',{source:'listen'});
   try{await audio.init();await playbackClock.prepare(audio.ctx,audio.master);startPlayback('listen');message();}
-  catch(e){trackFiligranaEvent('audio_failed',{reason:/support|AudioContext/i.test(e.message)?'unsupported':'start_error'});stop();message(`Could not start audio: ${e.message}`);}
+  catch(e){window.filigranaErrors?.report('playback',e,{stage:'start'});trackFiligranaEvent('audio_failed',{reason:/support|AudioContext/i.test(e.message)?'unsupported':'start_error'});stop();message(`Could not start audio: ${e.message}`);}
 };
 function restart(){threadLights.clear();playbackClock.reset();audio.silence();conversation.reset();lastSpeaker=null;totalTime=0;finished=false;for(const t of travellers){t.seed=$('seed').value;t.restart();}if(playing){audio.setVolume(settings().volume*pieceEnvelope(0,settings().duration).gain);for(const t of active())soundEdge(t);answer();}uiState();draw();}
 $('reset').onclick=()=>{restart();message();};
@@ -559,7 +559,7 @@ async function endVideoRecording(){
     download(blob,`${base}.mp4`);if(videoComposition.includeScore)download(new Blob([JSON.stringify(videoComposition.score)],{type:'application/json'}),`${base}.line-score.json`);trackFiligranaEvent('video_recording_completed',{duration:durationBucket(videoElapsed)});
     videoSaving=false;videoElapsed=0;uiState();draw();supportPrompt?.recordExport();supportPrompt?.show($('play'));message(videoComposition.includeScore?'MP4 and score saved with drawing. Check artwork rights before sharing.':'MP4 saved. Check artwork rights before sharing video.');
   }catch(error){
-    if(generation!==videoGeneration)return;capture?.cancel();releaseVideoCapture();videoSaving=false;videoElapsed=0;uiState();draw();message(`Could not save the MP4 video: ${error.message}`);
+    if(generation!==videoGeneration)return;window.filigranaErrors?.report('export',error,{stage:'download',format:'mp4'});capture?.cancel();releaseVideoCapture();videoSaving=false;videoElapsed=0;uiState();draw();message(`Could not save the MP4 video: ${error.message}`);
   }
 }
 async function renderMp4Offline(){
@@ -630,7 +630,12 @@ async function renderMp4Offline(){
     message(composition.includeScore?'Render and score saved with drawing. Check artwork rights before sharing.':renderFormat==='mp4'?'Video saved. Check artwork rights before sharing.':'Audio saved without a drawing.');
   }catch(error){
     if(error.name==='AbortError')message('Render cancelled.');
-    else{trackFiligranaEvent('render_failed',{reason:/cannot encode|unavailable|unsupported/i.test(error.message)?'unsupported':error.name==='EncodingError'?'encoding':'unknown',duration:durationBucket(duration),format:renderFormat});message(`Could not render media: ${error.message}`);}
+    else{
+      const reason=/cannot encode|unavailable|unsupported/i.test(error.message)?'unsupported':error.name==='EncodingError'?'encoding':'unknown';
+      window.filigranaErrors?.report('export',error,{stage:'render',format:renderFormat,reason});
+      trackFiligranaEvent('render_failed',{reason,duration:durationBucket(duration),format:renderFormat});
+      message(`Could not render media: ${error.message}`);
+    }
   }finally{
     if(exporter)await exporter.cancel();
     renderVisualTime=null;offlineRender=false;offlineRenderCancel=false;offlineRenderProgress=0;offlineRenderAbort=null;$('duration').value=originalPieceLength;
@@ -659,7 +664,7 @@ $('record-video').onclick=async()=>{
     videoDestination=audio.ctx.createMediaStreamDestination();audio.master.connect(videoDestination);
     const {createMp4Export}=await import('./video-export.js?v=4');if(generation!==videoGeneration)return;
     videoCapture=await createMp4Export({canvas:videoExportCanvas,audioTrack:videoDestination.stream.getAudioTracks()[0],renderFrame:()=>{draw();renderVideoFrame();},width:videoDimensions[0],height:videoDimensions[1],bitrate,onError:error=>{
-      if(generation!==videoGeneration)return;clearTimeout(videoLimitTimer);videoCapture?.cancel();videoCapture=null;releaseVideoCapture();videoPreparing=false;videoRecording=false;videoSaving=false;videoStartedAt=0;videoElapsed=0;uiState();draw();message(`MP4 encoder stopped: ${error.message}`);
+      if(generation!==videoGeneration)return;window.filigranaErrors?.report('export',error,{stage:'stream',format:'mp4'});clearTimeout(videoLimitTimer);videoCapture?.cancel();videoCapture=null;releaseVideoCapture();videoPreparing=false;videoRecording=false;videoSaving=false;videoStartedAt=0;videoElapsed=0;uiState();draw();message(`MP4 encoder stopped: ${error.message}`);
     }});
     if(generation!==videoGeneration){videoCapture.cancel();videoCapture=null;releaseVideoCapture();return;}
     videoPreparing=false;videoRecording=true;videoStartedAt=performance.now();videoElapsed=0;uiState();
@@ -667,7 +672,7 @@ $('record-video').onclick=async()=>{
     if(shouldStart)startPlayback('video_recording');else uiState();message('Capturing live video…');
   }catch(error){
     clearTimeout(videoLimitTimer);videoCapture?.cancel();videoCapture=null;releaseVideoCapture();
-    if(generation===videoGeneration){videoPreparing=false;videoRecording=false;videoSaving=false;videoStartedAt=0;videoElapsed=0;uiState();draw();message(`Could not start MP4 recording: ${error.message}`);}
+    if(generation===videoGeneration){window.filigranaErrors?.report('export',error,{stage:'start',format:'mp4'});videoPreparing=false;videoRecording=false;videoSaving=false;videoStartedAt=0;videoElapsed=0;uiState();draw();message(`Could not start MP4 recording: ${error.message}`);}
   }
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();musicDirty=false;}});

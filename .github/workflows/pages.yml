@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run prepare:images
+      - name: Stamp the Sentry release with the deployed commit
+        run: sed -i "s/BUILD_REVISION/$GITHUB_SHA/" dist/error-tracking-config.json
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v4

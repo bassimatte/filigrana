@@ -1,69 +1,91 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Documentation — FILIGRANA</title>
-  <meta name="description" content="Why FILIGRANA exists and how it turns the paths in a drawing into music.">
-  <link rel="canonical" href="https://bassimatte.github.io/filigrana/documentation.html">
-  <meta name="theme-color" content="#f4f1e9">
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="b2300e0b-bc69-49d7-ad05-06f980b5ed38" data-domains="bassimatte.github.io" data-tag="filigrana" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
-  <script src="theme.js?v=4"></script>
-  <link rel="stylesheet" href="style.css?v=35">
-  <link rel="stylesheet" href="documentation.css?v=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Filigrana turns a drawing into music · Filigrana · bassimat</title>
+<meta name="description" content="Follow the dots in Filigrana. Learn how the lines in a drawing set the pitch and rhythm, then save your drawing, audio or video.">
+<link rel="canonical" href="https://bassimatte.github.io/filigrana/documentation.html">
+<meta name="theme-color" content="#080808">
+<link rel="stylesheet" href="/app/globals.css">
+<link rel="stylesheet" href="/guides/library.css?v=site-header">
+<link rel="stylesheet" href="/public/site-navigation.css?v=portfolio-layout">
+<script src="/public/home-navigation.js?v=site-header" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b2300e0b-bc69-49d7-ad05-06f980b5ed38" data-domains="bassimatte.github.io" data-tag="filigrana" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
-<body class="documentation-page">
-  <header class="documentation-header">
-    <a class="wordmark" href="./"><span class="mark">∿</span> FILIGRANA</a>
-    <a class="doc-back" href="./">Back to the instrument <span aria-hidden="true">↗</span></a>
-  </header>
-  <main class="documentation-main">
-    <p class="eyebrow">A DRAWING BECOMES A SCORE</p>
-    <h1>Give your drawings<br><em>a voice.</em></h1>
-    <p class="documentation-lead">FILIGRANA turns the paths in an image into a quiet, unfolding piece of music. The drawing provides the material; wandering voices give it time, tone, and movement.</p>
-
-    <section class="doc-section" aria-labelledby="why-title">
-      <p class="doc-index">01 · WHY</p>
-      <h2 id="why-title">A way to listen to a drawing</h2>
-      <p>A drawing is usually something we look at. FILIGRANA asks what it might sound like if its lines could be followed. The result is not a fixed song hidden inside the image, but a way to hear its contours, crossings, and rhythms as they are explored.</p>
-      <p>Each listening is a little different. The image sets the paths, while the travellers and instruments shape how those paths unfold in sound.</p>
-    </section>
-
-    <section class="doc-section" aria-labelledby="how-title">
-      <p class="doc-index">02 · HOW IT WORKS</p>
-      <h2 id="how-title">From ink to sound</h2>
-      <ol class="doc-steps">
-        <li><span class="step-number">1</span><div><h3>Read the image</h3><p>FILIGRANA finds darker marks, thins them into paths, and connects nearby strokes into a graph. Crossings become junctions. A random starter drawing is chosen on each fresh load; you can also upload your own BMP, JPEG, PNG, or WebP image. Image analysis happens in your browser.</p></div></li>
-        <li><span class="step-number">2</span><div><h3>Let voices travel</h3><p>Three independent travellers move along the connected paths. They begin at separate points and choose a route whenever they reach a junction. Set them to wander at random, explore less-travelled lines, or follow the gentlest turn.</p></div></li>
-        <li><span class="step-number">3</span><div><h3>Turn shape into pitch</h3><p>For resonant voices, the length of a line segment sets its pitch: longer segments sound lower, shorter ones higher. Pitched instruments gather distance across small segments and turn it into notes. Curves brighten each note, while longer segments ring longer. The drawing shapes the raw pitch; the tuning root, selected scale, and octave shape the final note.</p></div></li>
-        <li><span class="step-number">4</span><div><h3>Let the sound breathe</h3><p>Choose instruments and adjust each traveller’s pace, note spacing, volume, decay, and stereo position. Space adds a soft reverberant tail; Delay adds echoes. The selected drawing view shows the paths and travellers as they move.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="doc-section" aria-labelledby="controls-title">
-      <p class="doc-index">03 · SHAPE THE LISTENING</p>
-      <h2 id="controls-title">A few useful controls</h2>
-      <dl class="doc-controls">
-        <div><dt>Scale</dt><dd>Choose the notes that pitches can settle on. Major and minor scales give different colors; Free leaves pitches unsnapped.</dd></div>
-        <div><dt>Octave</dt><dd>Move one traveller’s notes higher or lower without changing its route.</dd></div>
-        <div><dt>Line sensitivity and cleanup</dt><dd>Adjust which marks count as ink, preview the paths, and choose how strongly to filter small disconnected marks.</dd></div>
-        <div><dt>Journey seed</dt><dd>Use the same seed and Restart to repeat route choices for the same drawing and settings.</dd></div>
-      </dl>
-    </section>
-
-    <section class="doc-section doc-note" aria-labelledby="privacy-title">
-      <p class="doc-index">04 · YOUR DRAWING</p>
-      <h2 id="privacy-title">Made on your device</h2>
-      <p>Uploaded images are analyzed locally in your browser and are not sent to a server. Save composition keeps the image and musical settings together in a file. Video captures the live drawing with audio as an H.264 MP4; Render creates an audio file as MP3 or WAV, or an MP4 video, faster than real time. Rendered files and videos include the composition sidecar.</p>
-      <p>The public site uses Umami for anonymous, aggregate page visits and selected product actions. Events report broad outcomes such as starting audio or completing an export; drawing contents, filenames, audio, seeds, and detailed control values are never sent. Tracking respects the browser’s Do Not Track preference.</p>
-    </section>
-    <section class="doc-section" aria-labelledby="credits-title">
-      <p class="doc-index">05 · CREDITS</p>
-      <h2 id="credits-title">With thanks</h2>
-      <p>We thank Golaleh Ghafoori for the inspiration behind FILIGRANA and for the drawings that helped bring the instrument to life.</p>
-    </section>
-    <a class="doc-return" href="./">Return to FILIGRANA <span aria-hidden="true">→</span></a>
-  </main>
-  <footer><span>An instrument by Matteo Bassi</span><a href="https://bassimatte.github.io/">bassimatte.github.io</a></footer>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header portfolio-header">
+  <a class="wordmark" href="/" aria-label="Matteo Bassi, home">
+    <span class="wordmark-mark">MB</span><span class="wordmark-handle">/ bassimat</span>
+  </a>
+  <nav class="portfolio-desktop-nav" aria-label="Primary navigation">
+    <a href="/#instruments">Browser Instruments</a>
+    <a href="/#officina">VST3 &amp; Max for Live</a>
+    <a href="/#listen">Listen</a>
+    <a href="/#aliseo">Aliseo</a>
+  </nav>
+  <details class="portfolio-mobile-menu">
+    <summary>Menu <span aria-hidden="true"></span></summary>
+    <nav class="portfolio-mobile-nav" aria-label="Primary navigation">
+      <a href="/#instruments">Browser Instruments</a>
+      <a href="/#officina">VST3 &amp; Max for Live</a>
+      <a href="/#listen">Listen</a>
+      <a href="/#aliseo">Aliseo</a>
+    </nav>
+  </details>
+  <div class="language-switcher" aria-label="Language selection">
+    <a href="/filigrana/documentation.html" hreflang="en" lang="en" aria-label="English" class="active" aria-current="page">EN</a>
+    <i aria-hidden="true">/</i>
+    <a href="/it/" hreflang="it" lang="it" aria-label="Pagina iniziale in italiano" title="Pagina iniziale in italiano">IT</a>
+  </div>
+</header>
+<div class="guide-library">
+<main id="main">
+<small>Filigrana / Browser instrument</small>
+<h1>How Filigrana turns a drawing into music</h1>
+<p class="lead">Three voices follow the lines of your drawing. When two lines meet, each voice can take a different path.</p>
+<nav aria-label="Filigrana">
+  <a class="button button-primary" href="./">Play online</a>
+  <a href="/guides/filigrana/">Read the guide</a>
+  <a href="/guides/filigrana/faq/">FAQ</a>
+</nav>
+<h2 id="why-title">Follow one dot</h2>
+<p>Press <strong>Listen</strong> and watch one dot. Each time it reaches a crossing, see which line it follows. Try a different route and listen for changes in the rhythm.</p>
+<p>Filigrana picks a drawing each time you open it. You can also load your own BMP, JPEG, PNG or WebP image.</p>
+<h2 id="how-title">How a line becomes a note</h2>
+<ol>
+  <li><strong>Find the paths.</strong> Filigrana turns dark marks into thin lines and joins nearby strokes. Use the path preview to see which marks it picked up.</li>
+  <li><strong>Choose a route.</strong> The three dots start in different places. They can wander at random, look for paths they’ve rarely used or take the gentlest turn.</li>
+  <li><strong>Listen to the pitch.</strong> With resonant voices, a long stretch between crossings gives a lower note. A short stretch gives a higher one. Pitched instruments add up the distance across several short stretches before playing a note.</li>
+</ol>
+<p>Curves make notes brighter. Longer stretches ring for longer. The root note, scale and octave also affect the pitch you hear.</p>
+<h2 id="controls-title">Try one change at a time</h2>
+<ul>
+  <li><strong>Scale.</strong> Switch from major to minor. Choose <strong>Free</strong> to hear pitches between the notes of the scale.</li>
+  <li><strong>Octave.</strong> Move one voice up or down. Its dot follows the same route.</li>
+  <li><strong>Line sensitivity and cleanup.</strong> If a faint line is missing, adjust the sensitivity. If you see stray marks, increase cleanup.</li>
+  <li><strong>Journey seed.</strong> Keep the same drawing, settings and seed. Press <strong>Restart</strong> to repeat the route choices.</li>
+</ul>
+<p>You can change each voice’s instrument, speed, note spacing, volume, decay and stereo position. Try <strong>Space</strong> for reverb or <strong>Delay</strong> for echoes.</p>
+<h2>Save or share a piece</h2>
+<ul>
+  <li><strong>Save composition</strong> keeps the drawing and settings together so you can open the piece again.</li>
+  <li><strong>Video</strong> records the drawing and sound as you play, in H.264 MP4 format.</li>
+  <li><strong>Render</strong> creates an MP3, WAV or MP4 faster than real time. Renders and videos come with a separate composition file.</li>
+</ul>
+<h2 id="privacy-title">What stays on your device?</h2>
+<p>Your browser analyses the drawing on your device. It never uploads the image to a server.</p>
+<p>I use Umami to count visits and actions such as starting playback and finishing an export. These anonymous statistics exclude your drawings, filenames, audio, seeds and detailed control settings. The site respects your browser’s Do Not Track preference.</p>
+<h2 id="credits-title">With thanks</h2>
+<p>Thank you to Golaleh Ghafoori for inspiring Filigrana and for the drawings that helped bring it to life.</p>
+<nav aria-label="More about Filigrana">
+  <a href="./">Return to Filigrana →</a>
+  <a href="licenses.html">Audio and video encoder credits</a>
+  <a href="https://bassimatte.github.io/">More instruments</a>
+</nav>
+</main>
+<footer><a href="/">Matteo Bassi</a><a href="/guides/">All guides</a><a href="/officina/">VST3 catalog</a><a href="/support/">Support</a></footer>
+</div>
 </body>
 </html>
